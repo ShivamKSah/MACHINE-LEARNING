@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Soil Microbiome Health Prediction - Dashboard{% endblock %}
+
+{% block content %}
+<section class="dashboard-header">
+    <div class="container">
+        <h1>Soil Health Dashboard</h1>
+        <div class="dashboard-controls">
+            <select id="field-selector">
+                <option value="all">All Fields</option>
+                <option value="F001">North 40</option>
+                <option value="F002">South 30</option>
+                <option value="F003">East 20</option>
+                <option value="F004">West 15</option>
+            </select>
+            <input type="date" id="date-range-start">
+            <input type="date" id="date-range-end">
+            <button id="refresh-btn" class="btn btn-primary"><i class="fas fa-sync-alt"></i> Refresh</button>
+        </div>
+    </div>
+</section>
+
+<section class="metrics-overview">
+    <div class="container">
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>Soil Health Score</h3>
+                <div class="metric-value" id="health-score">0.00</div>
+                <div class="metric-trend">
+                    <span id="health-trend"></span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <h3>Microbial Diversity</h3>
+                <div class="metric-value" id="diversity-score">0.00</div>
+                <div class="metric-trend">
+                    <span id="diversity-trend"></span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <h3>Soil Moisture</h3>
+                <div class="metric-value" id="moisture-value">0.00%</div>
+                <div class="metric-trend">
+                    <span id="moisture-trend"></span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <h3>Productivity</h3>
+                <div class="metric-value" id="productivity-value">-</div>
+                <div class="metric-trend">
+                    <span id="productivity-trend"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="dashboard-charts">
+    <div class="container">
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h3>Soil Health Trend</h3>
+                <canvas id="health-chart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Nutrient Levels</h3>
+                <canvas id="nutrients-chart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="fields-overview">
+    <div class="container">
+        <h2>Field Overview</h2>
+        <div class="fields-grid" id="fields-container">
+            <!-- Field cards will be populated by JavaScript -->
+        </div>
+    </div>
+</section>
+
+<section class="recommendations">
+    <div class="container">
+        <h2>Recommendations</h2>
+        <div class="recommendations-list" id="recommendations-container">
+            <!-- Recommendations will be populated by JavaScript -->
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}Soil Microbiome Health Prediction - Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1>Predicting Soil Health with AI</h1>
+            <p>Advanced deep learning system for real-time soil microbiome health prediction using IoT sensors and genomic data</p>
+            <div class="cta-buttons">
+                <a href="{{ url_for('dashboard') }}" class="btn btn-primary">View Dashboard</a>
+                <a href="#features" class="btn btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <i class="fas fa-seedling" style="font-size: 150px; color: #27ae60;"></i>
+        </div>
+    </div>
+</section>
+
+<section id="features" class="features">
+    <div class="container">
+        <h2>Key Features</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i class="fas fa-brain feature-icon"></i>
+                <h3>AI-Powered Prediction</h3>
+                <p>Hybrid CNN-BiLSTM deep learning model for accurate soil health predictions</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-microscope feature-icon"></i>
+                <h3>Microbiome Analysis</h3>
+                <p>Real-time analysis of soil microbial communities and biodiversity</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-leaf feature-icon"></i>
+                <h3>Sustainable Farming</h3>
+                <p>Optimize resource usage and promote regenerative agriculture practices</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-bolt feature-icon"></i>
+                <h3>Real-time Monitoring</h3>
+                <p>Continuous monitoring with IoT sensors and instant alerts</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="how-it-works">
+    <div class="container">
+        <h2>How It Works</h2>
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h3>Data Collection</h3>
+                <p>IoT sensors collect real-time soil data (moisture, pH, nutrients)</p>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <h3>Genomic Analysis</h3>
+                <p>16S rRNA sequencing provides microbial community profiling</p>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <h3>AI Prediction</h3>
+                <p>Deep learning model predicts soil health and productivity</p>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <h3>Actionable Insights</h3>
+                <p>Receive recommendations for optimal soil management</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="about">
+    <div class="container">
+        <div class="about-content">
+            <h2>Revolutionizing Agriculture</h2>
+            <p>Our Soil Microbiome Health Prediction system combines cutting-edge artificial intelligence with agricultural science to provide farmers with unprecedented insights into soil health. By integrating real-time sensor data with genomic analysis, we enable precision agriculture that maximizes productivity while minimizing environmental impact.</p>
+            <p>This innovative approach supports the United Nations Sustainable Development Goals by promoting sustainable farming practices that protect our planet's precious soil resources while ensuring food security for future generations.</p>
+            <a href="#contact" class="btn btn-primary">Get In Touch</a>
+        </div>
+        <div class="about-image">
+            <i class="fas fa-tractor" style="font-size: 150px; color: #3498db;"></i>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="contact">
+    <div class="container">
+        <h2>Contact Us</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Get In Touch</h3>
+                <p>Interested in implementing our soil health prediction system on your farm?</p>
+                <div class="contact-details">
+                    <p><i class="fas fa-envelope"></i> vanshpradhan101@gmail.com</p>
+                    <p><i class="fas fa-phone"></i> +91 7063472839</p>
+                    <p><i class="fas fa-map-marker-alt"></i> India</p>
+                </div>
+            </div>
+            <div class="contact-form">
+                <h3>Send a Message</h3>
+                <form>
+                    <input type="text" placeholder="Your Name" required>
+                    <input type="email" placeholder="Your Email" required>
+                    <textarea placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

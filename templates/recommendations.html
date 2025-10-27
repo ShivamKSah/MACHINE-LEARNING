@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Soil Microbiome Health Prediction - Recommendations{% endblock %}
+
+{% block content %}
+<section class="recommendations-header">
+    <div class="container">
+        <h1>Soil Health Recommendations</h1>
+        <p>Personalized recommendations based on your soil conditions and NCBI microbiome data</p>
+    </div>
+</section>
+
+<section class="recommendations-controls">
+    <div class="container">
+        <div class="control-group">
+            <select id="field-selector-recommendations">
+                <option value="all">All Fields</option>
+                <option value="F001">North 40</option>
+                <option value="F002">South 30</option>
+                <option value="F003">East 20</option>
+                <option value="F004">West 15</option>
+            </select>
+            
+            <input type="date" id="recommendations-date">
+            <button id="refresh-recommendations" class="btn btn-primary"><i class="fas fa-sync-alt"></i> Refresh</button>
+        </div>
+    </div>
+</section>
+
+<section class="recommendations-overview">
+    <div class="container">
+        <h2>Field Health Summary</h2>
+        <div class="health-summary-grid" id="health-summary-container">
+            <!-- Health summary will be populated by JavaScript -->
+        </div>
+    </div>
+</section>
+
+<section class="enhanced-recommendations">
+    <div class="container">
+        <h2>Personalized Recommendations</h2>
+        <div class="recommendations-list" id="enhanced-recommendations-container">
+            <!-- Enhanced recommendations will be populated by JavaScript -->
+        </div>
+    </div>
+</section>
+
+<section class="microbiome-insights">
+    <div class="container">
+        <h2>NCBI Microbiome Insights</h2>
+        <div class="microbiome-content">
+            <div class="phyla-distribution">
+                <h3>Bacterial Phyla Distribution</h3>
+                <div class="chart-container">
+                    <canvas id="phyla-chart"></canvas>
+                </div>
+            </div>
+            
+            <div class="microbiome-metrics">
+                <h3>Microbiome Metrics</h3>
+                <div class="metrics-grid" id="microbiome-metrics-container">
+                    <!-- Metrics will be populated by JavaScript -->
+                </div>
+                
+                <div class="microbial-groups">
+                    <h4>Beneficial Genera</h4>
+                    <ul id="beneficial-genera-list">
+                        <!-- List will be populated by JavaScript -->
+                    </ul>
+                    
+                    <h4>Potential Pathogens</h4>
+                    <ul id="pathogenic-genera-list">
+                        <!-- List will be populated by JavaScript -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="action-plan">
+    <div class="container">
+        <h2>Action Plan</h2>
+        <div class="action-plan-content">
+            <div class="priority-actions" id="priority-actions-container">
+                <!-- Priority actions will be populated by JavaScript -->
+            </div>
+            
+            <div class="timeline">
+                <h3>Implementation Timeline</h3>
+                <div class="timeline-steps" id="timeline-steps-container">
+                    <!-- Timeline steps will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='js/recommendations.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,392 @@
+{% extends "base.html" %}
+
+{% block title %}Soil Microbiome Health Prediction - Analytics{% endblock %}
+
+{% block content %}
+<section class="analytics-header">
+    <div class="container">
+        <h1>Soil Health Analytics</h1>
+        <p>Advanced analytics and insights into your soil health data</p>
+    </div>
+</section>
+
+<section class="analytics-controls">
+    <div class="container">
+        <div class="control-group">
+            <select id="field-selector-analytics">
+                <option value="all">All Fields</option>
+                <option value="F001">North 40</option>
+                <option value="F002">South 30</option>
+                <option value="F003">East 20</option>
+                <option value="F004">West 15</option>
+            </select>
+            
+            <input type="date" id="start-date-analytics">
+            <input type="date" id="end-date-analytics">
+            <button id="refresh-analytics" class="btn btn-primary"><i class="fas fa-sync-alt"></i> Refresh</button>
+        </div>
+    </div>
+</section>
+
+<section class="analytics-overview">
+    <div class="container">
+        <h2>Data Overview</h2>
+        <div class="stats-grid" id="analytics-stats">
+            <!-- Stats will be populated by JavaScript -->
+        </div>
+    </div>
+</section>
+
+<section class="correlation-analysis">
+    <div class="container">
+        <h2>Variable Correlations</h2>
+        <p>Strong correlations indicate relationships between soil properties that can inform management decisions.</p>
+        <div class="correlation-grid" id="correlation-container">
+            <!-- Correlations will be populated by JavaScript -->
+        </div>
+    </div>
+</section>
+
+<section class="trend-analysis">
+    <div class="container">
+        <h2>Soil Health Trends</h2>
+        <div class="chart-container">
+            <canvas id="trend-chart"></canvas>
+        </div>
+    </div>
+</section>
+
+<section class="seasonal-patterns">
+    <div class="container">
+        <h2>Seasonal Patterns</h2>
+        <div class="chart-container">
+            <canvas id="seasonal-chart"></canvas>
+        </div>
+    </div>
+</section>
+
+<section class="yield-correlation">
+    <div class="container">
+        <h2>Soil Health vs Crop Yield</h2>
+        <div class="chart-container">
+            <canvas id="yield-chart"></canvas>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Analytics page JavaScript
+    let trendChart, seasonalChart, yieldChart;
+    
+    document.addEventListener('DOMContentLoaded', function() {
+        // Initialize analytics
+        initializeAnalytics();
+        
+        // Set up event listeners
+        document.getElementById('refresh-analytics').addEventListener('click', refreshAnalytics);
+        
+        // Set default date range
+        const today = new Date();
+        const ninetyDaysAgo = new Date();
+        ninetyDaysAgo.setDate(today.getDate() - 90);
+        
+        document.getElementById('end-date-analytics').value = today.toISOString().split('T')[0];
+        document.getElementById('start-date-analytics').value = ninetyDaysAgo.toISOString().split('T')[0];
+    });
+    
+    function initializeAnalytics() {
+        // Load initial analytics data
+        loadAnalyticsData();
+        
+        // Set up periodic refresh
+        setInterval(loadAnalyticsData, 60000); // Refresh every minute
+    }
+    
+    function refreshAnalytics() {
+        // Show loading indicator
+        showLoadingIndicator();
+        
+        // Load data
+        loadAnalyticsData();
+    }
+    
+    function showLoadingIndicator() {
+        // Add loading class to analytics elements
+        document.querySelectorAll('.stats-grid, .correlation-grid, .chart-container').forEach(el => {
+            el.style.opacity = '0.7';
+        });
+    }
+    
+    function hideLoadingIndicator() {
+        // Remove loading class from analytics elements
+        document.querySelectorAll('.stats-grid, .correlation-grid, .chart-container').forEach(el => {
+            el.style.opacity = '1';
+        });
+    }
+    
+    function loadAnalyticsData() {
+        // In a real application, this would fetch data from the server
+        // For now, we'll generate sample data
+        
+        // Update stats
+        updateStats();
+        
+        // Update correlations
+        updateCorrelations();
+        
+        // Update charts
+        updateTrendChart();
+        updateSeasonalChart();
+        updateYieldChart();
+        
+        hideLoadingIndicator();
+    }
+    
+    function updateStats() {
+        const statsContainer = document.getElementById('analytics-stats');
+        statsContainer.innerHTML = `
+            <div class="stat-card">
+                <h3>Data Points</h3>
+                <div class="stat-value">90</div>
+                <div class="stat-trend">90 days of data</div>
+            </div>
+            <div class="stat-card">
+                <h3>Avg Soil Health</h3>
+                <div class="stat-value">0.72</div>
+                <div class="stat-trend">Overall average</div>
+            </div>
+            <div class="stat-card">
+                <h3>Avg Diversity</h3>
+                <div class="stat-value">6.4</div>
+                <div class="stat-trend">Microbial diversity</div>
+            </div>
+            <div class="stat-card">
+                <h3>Data Completeness</h3>
+                <div class="stat-value">98%</div>
+                <div class="stat-trend">Sensor reliability</div>
+            </div>
+        `;
+    }
+    
+    function updateCorrelations() {
+        const correlationContainer = document.getElementById('correlation-container');
+        // Sample correlation data
+        const correlations = [
+            { var1: 'Soil Health', var2: 'Microbial Diversity', value: 0.85 },
+            { var1: 'Moisture', var2: 'Nitrogen', value: 0.72 },
+            { var1: 'pH', var2: 'Phosphorus', value: -0.65 },
+            { var1: 'Temperature', var2: 'Potassium', value: 0.58 },
+            { var1: 'Organic Matter', var2: 'Soil Health', value: 0.91 },
+            { var1: 'Bulk Density', var2: 'Moisture', value: -0.43 },
+            { var1: 'Cation Exchange', var2: 'pH', value: 0.67 },
+            { var1: 'Soil Health', var2: 'Crop Yield', value: 0.78 }
+        ];
+        
+        let correlationHTML = '';
+        correlations.forEach(corr => {
+            const absValue = Math.abs(corr.value);
+            let strength = 'Weak';
+            if (absValue > 0.7) strength = 'Strong';
+            else if (absValue > 0.3) strength = 'Moderate';
+            
+            correlationHTML += `
+                <div class="correlation-card ${absValue > 0.7 ? 'strong' : absValue > 0.3 ? 'moderate' : 'weak'}">
+                    <h4>${corr.var1} vs ${corr.var2}</h4>
+                    <div class="correlation-value">${corr.value > 0 ? '+' : ''}${corr.value.toFixed(2)}</div>
+                    <div class="correlation-strength">${strength}</div>
+                </div>
+            `;
+        });
+        
+        correlationContainer.innerHTML = correlationHTML;
+    }
+    
+    function updateTrendChart() {
+        const ctx = document.getElementById('trend-chart').getContext('2d');
+        
+        // Destroy existing chart if it exists
+        if (trendChart) {
+            trendChart.destroy();
+        }
+        
+        // Generate sample data with natural fluctuations
+        const dates = [];
+        const healthScores = [];
+        const diversityScores = [];
+        
+        const now = new Date();
+        for (let i = 90; i >= 0; i--) {
+            const date = new Date(now);
+            date.setDate(date.getDate() - i);
+            dates.push(date.toISOString().split('T')[0]);
+            
+            // Create natural fluctuations around baseline values
+            const seasonalFactor = Math.sin(2 * Math.PI * (90 - i) / 30) * 0.05;
+            const randomFactor = (Math.random() - 0.5) * 0.06;
+            
+            healthScores.push(Math.max(0.65, Math.min(0.85, 0.75 + seasonalFactor + randomFactor)));
+            diversityScores.push(Math.max(5.8, Math.min(7.2, 6.5 + seasonalFactor * 1.5 + randomFactor * 1.2)));
+        }
+        
+        // Create new chart
+        trendChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: dates,
+                datasets: [
+                    {
+                        label: 'Soil Health Score',
+                        data: healthScores,
+                        borderColor: '#27ae60',
+                        backgroundColor: 'rgba(39, 174, 96, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    },
+                    {
+                        label: 'Microbial Diversity',
+                        data: diversityScores,
+                        borderColor: '#9b59b6',
+                        backgroundColor: 'rgba(155, 89, 182, 0.1)',
+                        borderWidth: 2,
+                        fill: true,
+                        tension: 0.4
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        min: 0.6,
+                        max: 0.9
+                    }
+                }
+            }
+        });
+    }
+    
+    function updateSeasonalChart() {
+        const ctx = document.getElementById('seasonal-chart').getContext('2d');
+        
+        // Destroy existing chart if it exists
+        if (seasonalChart) {
+            seasonalChart.destroy();
+        }
+        
+        // Sample seasonal data with realistic variations
+        const seasons = ['Spring', 'Summer', 'Fall', 'Winter'];
+        // More realistic values that fluctuate naturally
+        const healthData = [0.73, 0.77, 0.74, 0.71];
+        const diversityData = [6.4, 6.8, 6.6, 6.2];
+        const moistureData = [34, 29, 31, 36];
+        
+        // Create new chart
+        seasonalChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: seasons,
+                datasets: [
+                    {
+                        label: 'Soil Health',
+                        data: healthData,
+                        backgroundColor: '#27ae60',
+                        borderColor: '#219653',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Microbial Diversity',
+                        data: diversityData,
+                        backgroundColor: '#9b59b6',
+                        borderColor: '#8e44ad',
+                        borderWidth: 1
+                    },
+                    {
+                        label: 'Moisture (%)',
+                        data: moistureData,
+                        backgroundColor: '#3498db',
+                        borderColor: '#2980b9',
+                        borderWidth: 1
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        min: 0
+                    }
+                }
+            }
+        });
+    }
+    
+    function updateYieldChart() {
+        const ctx = document.getElementById('yield-chart').getContext('2d');
+        
+        // Destroy existing chart if it exists
+        if (yieldChart) {
+            yieldChart.destroy();
+        }
+        
+        // Generate sample data with realistic correlation and natural variation
+        const healthScores = [];
+        const yieldData = [];
+        
+        for (let i = 0; i < 50; i++) {
+            // Health scores with natural variation around a central value
+            const health = Math.random() * 0.2 + 0.65; // 0.65 to 0.85
+            // Yield with correlation to health but with natural variation
+            const base_yield = 350 + (health - 0.65) * 400;
+            const yield = base_yield + (Math.random() - 0.5) * 100;
+            
+            healthScores.push(health);
+            yieldData.push(Math.max(300, Math.min(600, yield))); // Realistic yield range
+        }
+        
+        // Create new chart
+        yieldChart = new Chart(ctx, {
+            type: 'scatter',
+            data: {
+                datasets: [{
+                    label: 'Soil Health vs Crop Yield',
+                    data: healthScores.map((health, i) => ({x: health, y: yieldData[i]})),
+                    backgroundColor: '#e74c3c',
+                    borderColor: '#c0392b',
+                    borderWidth: 1,
+                    pointRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Soil Health Score'
+                        },
+                        min: 0.6,
+                        max: 0.9
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Crop Yield (bu/acre)'
+                        },
+                        min: 300,
+                        max: 600
+                    }
+                }
+            }
+        });
+    }
+</script>
+{% endblock %}

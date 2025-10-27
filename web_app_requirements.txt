@@ -1,0 +1,4 @@
+# Minimal requirements for the Soil Health Web Application
+Flask==2.3.2
+pandas==2.0.3
+numpy==1.24.3

@@ -1,0 +1,5 @@
+This directory contains image assets for the web application.
+In a real implementation, you would place your images here:
+- soil-analysis.png
+- farming.jpg
+- logo.png
